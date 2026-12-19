@@ -16,16 +16,37 @@ export const CustomPortableTextComponents: PortableTextComponents = {
       if (!value?.asset?._ref) return null;
 
       const imgUrl = urlFor(value).url();
+
+      // Sanity puts the original size in the asset id: image-<id>-<w>x<h>-<ext>.
+      // Use it to show the whole image. A crop set in the studio changes the size.
+      const size = value.asset._ref.match(/-(\d+)x(\d+)-/);
+      const crop = value.crop;
+      const width = size
+        ? Math.round(
+            Number(size[1]) * (1 - (crop?.left ?? 0) - (crop?.right ?? 0))
+          )
+        : 1600;
+      const height = size
+        ? Math.round(
+            Number(size[2]) * (1 - (crop?.top ?? 0) - (crop?.bottom ?? 0))
+          )
+        : 900;
+      const isPortrait = height > width;
+
       return (
-        <figure className="my-8">
-          <div className="relative aspect-video rounded-lg overflow-hidden">
-            <Image
-              src={imgUrl}
-              alt={value.alt || value.caption || ""}
-              fill
-              className="object-cover"
-            />
-          </div>
+        <figure className={`my-8 ${isPortrait ? "max-w-2xl mx-auto" : ""}`}>
+          <Image
+            src={imgUrl}
+            alt={value.alt || value.caption || ""}
+            width={width}
+            height={height}
+            sizes={
+              isPortrait
+                ? "(max-width: 672px) 100vw, 672px"
+                : "(max-width: 1152px) 100vw, 1152px"
+            }
+            className="w-full h-auto rounded-lg"
+          />
           {value.caption && (
             <figcaption className="text-center text-sm text-secondary-foreground mt-2 italic">
               {value.caption}
