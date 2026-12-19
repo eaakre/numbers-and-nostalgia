@@ -65,7 +65,7 @@ export function ArticleSearch({ onSelect }: { onSelect?: () => void }) {
         aria-label="Search articles"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+        className="w-full px-4 py-3 lg:py-2 border border-foreground/40 rounded-lg focus:outline-none focus:ring-2 focus:ring-foreground focus:border-transparent"
       />
 
       {query.length >= 2 && (isLoading || hasSearched) && (

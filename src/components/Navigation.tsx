@@ -1,14 +1,22 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { ArticleSearch } from "./ArticleSearch";
-import { Menu, ChevronRight } from "lucide-react";
-import Drawer from "./ui/Drawer";
+import { Menu } from "lucide-react";
+import { MobileMenu } from "./MobileMenu";
 import Image from "next/image";
+
+const LINKS = [
+  { href: "/articles", label: "Articles" },
+  { href: "/categories", label: "Categories" },
+  { href: "/authors", label: "Authors" },
+  { href: "/about", label: "About" },
+];
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
+  const closeMenu = useCallback(() => setIsOpen(false), []);
   const [hidden, setHidden] = useState(false);
   const [lastScrollY, setLastScrollY] = useState(0);
 
@@ -50,72 +58,28 @@ export function Navigation() {
 
           {/* Desktop Links */}
           <div className="hidden lg:flex items-center space-x-6">
-            <NavLinks />
+            {LINKS.map(({ href, label }) => (
+              <Link key={href} href={href} className="hover:text-primary-hover">
+                {label}
+              </Link>
+            ))}
             <div className="w-56">
               <ArticleSearch />
             </div>
           </div>
 
           <button
-            className="lg:hidden"
-            aria-label="Open Navigation Menu"
+            type="button"
+            className="lg:hidden flex size-14 items-center justify-center rounded-lg border-3 border-foreground"
+            aria-label="Open menu"
+            aria-haspopup="dialog"
             onClick={() => setIsOpen(true)}
           >
-            <Menu />
+            <Menu size={34} strokeWidth={2.75} aria-hidden />
           </button>
         </div>
       </nav>
-      <Drawer
-        isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
-        direction="right"
-      >
-        <nav className="space-y-4 mt-8">
-          <div className="flex flex-col divide-y divide-secondary-foreground gap-y-5">
-            <NavLinks onClick={() => setIsOpen(false)} />
-            <ArticleSearch onSelect={() => setIsOpen(false)} />
-          </div>
-        </nav>
-      </Drawer>
-    </>
-  );
-}
-
-function NavLinks({ onClick }: { onClick?: () => void }) {
-  return (
-    <>
-      <Link
-        href="/articles"
-        className="flex w-full justify-between lg:w-auto hover:text-primary-hover py-5 lg:py-0"
-        onClick={onClick}
-      >
-        Articles
-        <ChevronRight className="lg:hidden" />
-      </Link>
-      <Link
-        href="/categories"
-        className="flex w-full justify-between lg:w-auto hover:text-primary-hover py-5 lg:py-0"
-        onClick={onClick}
-      >
-        Categories
-        <ChevronRight className="lg:hidden" />
-      </Link>
-      <Link
-        href="/authors"
-        className="flex w-full justify-between lg:w-auto hover:text-primary-hover py-5 lg:py-0"
-        onClick={onClick}
-      >
-        Authors
-        <ChevronRight className="lg:hidden" />
-      </Link>
-      <Link
-        href="/about"
-        className="flex w-full justify-between lg:w-auto hover:text-primary-hover py-5 lg:py-0"
-        onClick={onClick}
-      >
-        About
-        <ChevronRight className="lg:hidden" />
-      </Link>
+      <MobileMenu isOpen={isOpen} onClose={closeMenu} links={LINKS} />
     </>
   );
 }
