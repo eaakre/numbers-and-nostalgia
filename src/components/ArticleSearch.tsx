@@ -6,12 +6,15 @@ import Link from "next/link";
 import Image from "next/image";
 import { Article } from "@/types/article";
 
-export function ArticleSearch() {
+export function ArticleSearch({ onSelect }: { onSelect?: () => void }) {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<Article[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [hasSearched, setHasSearched] = useState(false);
 
   useEffect(() => {
+    setHasSearched(false);
+
     if (query.length < 2) {
       setResults([]);
       return;
@@ -43,6 +46,7 @@ export function ArticleSearch() {
         );
 
         setResults(searchResults);
+        setHasSearched(true);
       } catch (error) {
         console.error("Search error:", error);
       } finally {
@@ -64,7 +68,7 @@ export function ArticleSearch() {
         className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
       />
 
-      {query.length >= 2 && (isLoading || results.length > 0) && (
+      {query.length >= 2 && (isLoading || hasSearched) && (
         <div className="absolute top-full left-0 right-0 bg-white border border-gray-200 rounded-lg shadow-lg mt-1 z-10">
           {isLoading ? (
             <div className="p-4 text-center text-gray-500">Searching...</div>
@@ -75,7 +79,10 @@ export function ArticleSearch() {
                   key={article._id}
                   href={`/articles/${article.slug.current}`}
                   className="flex items-center space-x-3 px-4 py-3 hover:bg-gray-50 transition-colors"
-                  onClick={() => setQuery("")}
+                  onClick={() => {
+                    setQuery("");
+                    onSelect?.();
+                  }}
                 >
                   {article.hero?.asset?.url && (
                     <div className="w-12 h-12 relative rounded overflow-hidden flex-shrink-0">

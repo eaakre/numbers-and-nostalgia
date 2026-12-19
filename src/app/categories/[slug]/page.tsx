@@ -88,15 +88,17 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 // Optional: dynamic metadata
 export async function generateMetadata({ params }: CategoryPageProps) {
   const { slug } = await params;
-  const tag = await client.fetch(
-    `*[_type == "tag" && slug.current == $slug][0]{ name }`,
+  const category = await client.fetch(
+    `*[_type == "category" && slug.current == $slug][0]{ name, description }`,
     { slug }
   );
 
   return {
-    title: tag?.name ? `Articles tagged "${tag.name}"` : "Tag",
-    description: tag?.name
-      ? `Browse all articles tagged with ${tag.name}`
-      : "Articles by tag",
+    title: category?.name
+      ? `${category.name.trim()} | Numbers & Nostalgia`
+      : "Category Not Found",
+    description:
+      category?.description ||
+      (category?.name ? `Browse all ${category.name.trim()} articles` : undefined),
   };
 }

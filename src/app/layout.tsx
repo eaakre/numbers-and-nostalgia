@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Analytics } from "@vercel/analytics/next";
+import { DEFAULT_SHARE_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,8 +17,15 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Numbers & Nostalgia",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_NAME,
   description: "Where statistics meet stories, and data discovers its soul.",
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    images: [DEFAULT_SHARE_IMAGE],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
