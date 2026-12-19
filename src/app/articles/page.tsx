@@ -50,7 +50,7 @@ export default async function ArticlesPage() {
           All Articles
         </Typography>
         <Typography variant="lead" color="muted">
-          Discover our latest insights, tutorials, and stories
+          Players, teams and moments, and the stats behind them
         </Typography>
         {articles.length > 0 && (
           <Typography variant="small" color="muted" className="mt-4">
@@ -85,6 +85,6 @@ export default async function ArticlesPage() {
 export async function generateMetadata() {
   return {
     title: "All Articles | Numbers & Nostalgia",
-    description: "Browse all our published articles, tutorials, and insights",
+    description: "Baseball stories about players, teams and moments, and the stats behind them.",
   };
 }
