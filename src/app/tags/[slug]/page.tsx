@@ -7,6 +7,13 @@ type TagPageProps = {
   params: Promise<{ slug: string }>;
 };
 
+// Pre-builds and caches these pages; without it, they render on every visit.
+export async function generateStaticParams() {
+  return client.fetch<{ slug: string }[]>(
+    `*[_type == "tag" && defined(slug.current)]{ "slug": slug.current }`
+  );
+}
+
 export default async function TagPage({ params }: TagPageProps) {
   const { slug } = await params;
 

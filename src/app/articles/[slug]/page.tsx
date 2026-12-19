@@ -14,6 +14,13 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
+// Pre-builds and caches these pages; without it, they render on every visit.
+export async function generateStaticParams() {
+  return client.fetch<{ slug: string }[]>(
+    `*[_type == "article" && status == "published" && defined(slug.current)]{ "slug": slug.current }`
+  );
+}
+
 export default async function ArticlePage({ params }: Props) {
   const { slug } = await params;
 
@@ -143,6 +150,7 @@ export default async function ArticlePage({ params }: Props) {
             src={article.hero.asset.url}
             alt={article.hero.alt || article.title}
             fill
+            sizes="(min-width: 1152px) 1120px, 100vw"
             className="object-cover"
             priority
           />

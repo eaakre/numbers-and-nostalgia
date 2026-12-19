@@ -8,6 +8,13 @@ type CategoryPageProps = {
   params: Promise<{ slug: string }>;
 };
 
+// Pre-builds and caches these pages; without it, they render on every visit.
+export async function generateStaticParams() {
+  return client.fetch<{ slug: string }[]>(
+    `*[_type == "category" && defined(slug.current)]{ "slug": slug.current }`
+  );
+}
+
 export default async function CategoryPage({ params }: CategoryPageProps) {
   const { slug } = await params;
 
