@@ -90,7 +90,6 @@ export default async function ArticlePage({ params }: Props) {
     notFound();
   }
 
-  console.log(article.body);
   return (
     <article className="max-w-6xl mx-auto p-4">
       {/* Article Header */}

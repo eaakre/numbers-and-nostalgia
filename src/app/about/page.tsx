@@ -1,4 +1,5 @@
 import { Typography } from "@/components/ui/Typography";
+import { SITE_NAME, SITE_URL, SOCIAL_LINKS } from "@/lib/site";
 import Link from "next/link";
 import Script from "next/script";
 
@@ -8,14 +9,10 @@ export default async function AboutPage() {
     "@type": "AboutPage",
     mainEntity: {
       "@type": "Organization",
-      name: "Numbers & Nostalgia",
-      url: "https://www.numbersandnostalgia.com",
-      logo: "https://www.numbersandnostalgia.com/logo.png",
-      sameAs: [
-        "https://twitter.com/your_twitter",
-        "https://www.linkedin.com/company/your_linkedin",
-        "https://github.com/your_github",
-      ],
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: `${SITE_URL}/images/n-and-n-icon.svg`,
+      sameAs: SOCIAL_LINKS,
     },
     description:
       "Numbers & Nostalgia is a baseball history blog dedicated to uncovering the stories of legendary players, memorable games, and America's pastime.",

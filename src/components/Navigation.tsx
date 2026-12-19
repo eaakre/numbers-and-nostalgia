@@ -51,6 +51,9 @@ export function Navigation() {
           {/* Desktop Links */}
           <div className="hidden md:flex items-center space-x-6">
             <NavLinks />
+            <div className="w-56">
+              <ArticleSearch />
+            </div>
           </div>
 
           <button
@@ -70,7 +73,7 @@ export function Navigation() {
         <nav className="space-y-4 mt-8">
           <div className="flex flex-col divide-y divide-secondary-foreground gap-y-5">
             <NavLinks onClick={() => setIsOpen(false)} />
-            <ArticleSearch />
+            <ArticleSearch onSelect={() => setIsOpen(false)} />
           </div>
         </nav>
       </Drawer>
