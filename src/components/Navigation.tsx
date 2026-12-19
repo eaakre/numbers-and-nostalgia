@@ -43,7 +43,7 @@ export function Navigation() {
               src="/images/numbers-and-nostalgia-logo.svg"
               alt="Numbers & Nostalgia logo"
               width={220}
-              height={77}
+              height={66}
               priority
             />
           </Link>
