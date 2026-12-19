@@ -90,6 +90,7 @@ export function ArticleSearch({ onSelect }: { onSelect?: () => void }) {
                         src={article.hero.asset.url}
                         alt={article.hero.alt || article.title}
                         fill
+                        sizes="48px"
                         className="object-cover"
                       />
                     </div>

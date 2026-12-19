@@ -82,6 +82,7 @@ function FeaturedArticleCard({ article }: { article: Article }) {
             src={article.hero.asset.url}
             alt={article.hero.alt || article.title}
             fill
+            sizes="(min-width: 1152px) 560px, (min-width: 768px) 50vw, 100vw"
             className="object-cover group-hover:scale-105 transition-transform duration-300"
           />
           <div className="absolute top-4 left-4">
@@ -134,6 +135,7 @@ function ArticleCard({ article }: { article: Article }) {
             src={article.hero.asset.url}
             alt={article.hero.alt || article.title}
             fill
+            sizes="(min-width: 1152px) 368px, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
             className="object-cover group-hover:scale-105 transition-transform duration-300"
           />
           <div className="absolute top-3 left-3">
