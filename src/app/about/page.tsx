@@ -15,7 +15,7 @@ export default async function AboutPage() {
       sameAs: SOCIAL_LINKS,
     },
     description:
-      "Numbers & Nostalgia is a baseball history blog dedicated to uncovering the stories of legendary players, memorable games, and America's pastime.",
+      "Numbers & Nostalgia is a baseball blog by Erik Aakre, a Minnesota Twins fan, about players, teams and moments, and the stats behind them.",
   };
 
   return (
@@ -26,48 +26,58 @@ export default async function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
 
-      <header className="mb-12 text-center">
+      <header className="mb-12">
         <Typography variant="h1" className="mb-4">
           About Numbers & Nostalgia
         </Typography>
-        <Typography variant="lead" color="muted">
-          Discover the stories behind baseball&apos;s most memorable moments and
-          the players who made them unforgettable.
+        <Typography variant="lead">
+          I&apos;m Erik Aakre, a Twins fan born and raised in Minnesota. This is
+          where I write about baseball and the memories that come with it.
         </Typography>
       </header>
 
-      <section className="space-y-6">
-        <Typography variant="h2" className="mb-2">
-          Our Mission
+      <section>
+        <Typography variant="h2">Where This Comes From</Typography>
+        <Typography variant="p">
+          I played summer rec ball in northern Minnesota from kindergarten
+          through ninth grade, five days a week. At home, I looked at baseball
+          cards with my brothers and read baseball encyclopedias, years and
+          years of stats.
         </Typography>
-        <Typography variant="p" color="muted">
-          Numbers & Nostalgia is dedicated to exploring baseball history through
-          engaging storytelling and detailed statistics. We highlight legendary
-          players, unforgettable games, and the unique moments that have shaped
-          America&apos;s pastime.
-        </Typography>
-
-        <Typography variant="h2" className="mb-2">
-          Meet Our Writers
-        </Typography>
-        <Typography variant="p" color="muted">
-          Our talented writers bring history to life, combining in-depth
-          research with a passion for the game. Learn more about our
-          contributors on the{" "}
-          <Link href="/authors" className="text-blue-600 underline">
-            Authors page
+        <Typography variant="p" className="mb-10">
+          That&apos;s the numbers and the nostalgia. The longer story is in{" "}
+          <Link
+            href="/articles/baseball-nostalgia"
+            className="underline underline-offset-4"
+          >
+            When Summer Meant Something More
           </Link>
           .
         </Typography>
 
-        <Typography variant="h2" className="mb-2">
-          Why We Do It
+        <Typography variant="h2">What You&apos;ll Find Here</Typography>
+        <Typography variant="p">
+          Stories about players, teams and moments, with the stats behind them.
         </Typography>
-        <Typography variant="p" color="muted">
-          Baseball is more than just a game, it&apos;s a story of strategy,
-          records, and unforgettable characters. Our goal is to share that story
-          with fans, enthusiasts, and anyone curious about the rich history of
-          the sport.
+        <Typography variant="p" className="mb-10">
+          One series,{" "}
+          <Link href="/categories/war" className="underline underline-offset-4">
+            WAR: What Is It Good For?
+          </Link>
+          , is about the idea that baseball is more than WAR. Kirby Puckett told
+          his teammates to jump on his back. Ed Kranepool played more games for
+          the Mets than anyone. We remember players for the big moments, the
+          clutch plays and the loyalty, and no single stat covers all that.
+        </Typography>
+
+        <Typography variant="h2">Say Hello</Typography>
+        <Typography variant="p">
+          Is there a player I should write about? Do you have a baseball memory
+          of your own?{" "}
+          <Link href="/contact" className="underline underline-offset-4">
+            Send me a note
+          </Link>
+          . And if I got a number wrong, I want to hear about that, too.
         </Typography>
       </section>
     </main>
@@ -75,7 +85,7 @@ export default async function AboutPage() {
 }
 
 export const metadata = {
-  title: "About Us | Numbers & Nostalgia",
+  title: "About | Numbers & Nostalgia",
   description:
-    "Learn about Numbers & Nostalgia, a baseball history blog dedicated to uncovering the stories of legendary players, memorable games, and America's pastime.",
+    "Numbers & Nostalgia is a baseball blog by Erik Aakre, a Minnesota Twins fan, about players, teams and moments, and the stats behind them.",
 };

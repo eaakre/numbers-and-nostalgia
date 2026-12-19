@@ -5,10 +5,11 @@ export default function ContactPage() {
     <main className="max-w-4xl mx-auto p-4">
       <header className="mb-12 text-center">
         <Typography variant="h1" className="mb-4">
-          Contact Us
+          Contact
         </Typography>
         <Typography variant="lead" color="muted">
-          We’d love to hear from you! Reach out with any questions or feedback.
+          I’d love to hear from you, whether it’s a question, a correction or a
+          baseball memory.
         </Typography>
       </header>
 
@@ -17,7 +18,7 @@ export default function ContactPage() {
           General Inquiries
         </Typography>
         <Typography variant="p" color="muted">
-          For general questions or feedback about Numbers & Nostalgia, email us
+          For general questions or feedback about Numbers & Nostalgia, email me
           at{" "}
           <a
             href="mailto:numbersandnostalgia@gmail.com"
@@ -32,15 +33,14 @@ export default function ContactPage() {
           Feedback and Suggestions
         </Typography>
         <Typography variant="p" color="muted">
-          Have ideas for new articles or features? Let us know by sending a
-          message to our team via the email above.
+          Have ideas for new articles or features? Send them to the email above.
         </Typography>
 
         <Typography variant="h2" className="mb-2">
           Connect on Social Media
         </Typography>
         <Typography variant="p" color="muted">
-          Follow us on social media for updates and behind-the-scenes content:
+          Follow Numbers & Nostalgia on:
         </Typography>
         <ul className="list-disc list-inside mt-2">
           {/* <li>
@@ -66,7 +66,7 @@ export default function ContactPage() {
 }
 
 export const metadata = {
-  title: "Contact Us | Numbers & Nostalgia",
+  title: "Contact | Numbers & Nostalgia",
   description:
-    "Get in touch with the Numbers & Nostalgia team for questions, feedback, or suggestions about our baseball history blog.",
+    "Get in touch with Numbers & Nostalgia with a question, a correction or an idea for an article.",
 };

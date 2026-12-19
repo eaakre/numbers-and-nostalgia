@@ -49,7 +49,7 @@ export default async function AuthorsPage() {
           Authors
         </Typography>
         <Typography variant="lead" color="muted">
-          Meet the talented writers behind our content
+          Who writes Numbers & Nostalgia
         </Typography>
         {authors.length > 0 && (
           <Typography variant="small" color="muted" className="mt-4">
@@ -106,5 +106,5 @@ export default async function AuthorsPage() {
 
 export const metadata = {
   title: "Authors",
-  description: "Meet the talented writers behind our content",
+  description: "Who writes Numbers & Nostalgia",
 };
