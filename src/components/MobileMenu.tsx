@@ -3,19 +3,10 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import localFont from "next/font/local";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 import { SOCIAL_LINKS } from "@/lib/site";
 import { ArticleSearch } from "./ArticleSearch";
-
-// Same lettering as the logo.
-const slab = localFont({
-  src: "../fonts/alfa-slab-one-latin-400-normal.woff2",
-  weight: "400",
-  display: "swap",
-  preload: false,
-});
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -73,17 +64,17 @@ export function MobileMenu({ isOpen, onClose, links }: MobileMenuProps) {
           autoFocus
           aria-label="Close menu"
           onClick={onClose}
-          className="flex size-14 items-center justify-center rounded-lg border-3 border-foreground"
+          className="flex size-14 items-center justify-center rounded-lg border-2 border-foreground"
         >
-          <X size={34} strokeWidth={2.75} aria-hidden />
+          <X size={32} strokeWidth={2} aria-hidden />
         </button>
       </div>
 
       <div className="flex flex-1 flex-col px-4 pt-6 pb-8 md:mx-20">
         <ArticleSearch onSelect={onClose} />
 
-        <nav aria-label="Main" className="mt-6">
-          <ol className="space-y-3">
+        <nav aria-label="Main" className="mt-4">
+          <ol className="divide-y divide-foreground/20">
             {links.map(({ href, label }, i) => {
               const current =
                 pathname === href || pathname.startsWith(`${href}/`);
@@ -93,21 +84,19 @@ export function MobileMenu({ isOpen, onClose, links }: MobileMenuProps) {
                     href={href}
                     onClick={onClose}
                     aria-current={current ? "page" : undefined}
-                    className={`${slab.className} flex items-stretch gap-1.5 rounded-lg bg-foreground p-1.5 text-2xl active:opacity-80`}
+                    className="flex items-center gap-4 py-4 font-heading text-xl font-medium active:opacity-70"
                   >
                     <span
                       aria-hidden
-                      className={`flex w-14 items-center justify-center rounded ${
+                      className={`flex size-9 items-center justify-center rounded text-base ${
                         current
                           ? "bg-accent text-[#f7f2e6]"
-                          : "bg-background text-foreground"
+                          : "border border-foreground/40"
                       }`}
                     >
                       {i + 1}
                     </span>
-                    <span className="flex-1 rounded bg-background px-4 py-3.5 text-foreground">
-                      {label}
-                    </span>
+                    {label}
                   </Link>
                 </li>
               );

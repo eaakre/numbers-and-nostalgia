@@ -70,12 +70,12 @@ export function Navigation() {
 
           <button
             type="button"
-            className="lg:hidden flex size-14 items-center justify-center rounded-lg border-3 border-foreground"
+            className="lg:hidden flex size-14 items-center justify-center rounded-lg border-2 border-foreground"
             aria-label="Open menu"
             aria-haspopup="dialog"
             onClick={() => setIsOpen(true)}
           >
-            <Menu size={34} strokeWidth={2.75} aria-hidden />
+            <Menu size={32} strokeWidth={2} aria-hidden />
           </button>
         </div>
       </nav>
