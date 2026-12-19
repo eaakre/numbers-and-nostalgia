@@ -49,7 +49,7 @@ export function Navigation() {
           </Link>
 
           {/* Desktop Links */}
-          <div className="hidden md:flex items-center space-x-6">
+          <div className="hidden lg:flex items-center space-x-6">
             <NavLinks />
             <div className="w-56">
               <ArticleSearch />
@@ -57,7 +57,7 @@ export function Navigation() {
           </div>
 
           <button
-            className="md:hidden"
+            className="lg:hidden"
             aria-label="Open Navigation Menu"
             onClick={() => setIsOpen(true)}
           >
@@ -86,35 +86,35 @@ function NavLinks({ onClick }: { onClick?: () => void }) {
     <>
       <Link
         href="/articles"
-        className="flex w-full justify-between md:w-auto hover:text-primary-hover py-5 md:py-0"
+        className="flex w-full justify-between lg:w-auto hover:text-primary-hover py-5 lg:py-0"
         onClick={onClick}
       >
         Articles
-        <ChevronRight className="md:hidden" />
+        <ChevronRight className="lg:hidden" />
       </Link>
       <Link
         href="/categories"
-        className="flex w-full justify-between md:w-auto hover:text-primary-hover py-5 md:py-0"
+        className="flex w-full justify-between lg:w-auto hover:text-primary-hover py-5 lg:py-0"
         onClick={onClick}
       >
         Categories
-        <ChevronRight className="md:hidden" />
+        <ChevronRight className="lg:hidden" />
       </Link>
       <Link
         href="/authors"
-        className="flex w-full justify-between md:w-auto hover:text-primary-hover py-5 md:py-0"
+        className="flex w-full justify-between lg:w-auto hover:text-primary-hover py-5 lg:py-0"
         onClick={onClick}
       >
         Authors
-        <ChevronRight className="md:hidden" />
+        <ChevronRight className="lg:hidden" />
       </Link>
       <Link
         href="/about"
-        className="flex w-full justify-between md:w-auto hover:text-primary-hover py-5 md:py-0"
+        className="flex w-full justify-between lg:w-auto hover:text-primary-hover py-5 lg:py-0"
         onClick={onClick}
       >
         About
-        <ChevronRight className="md:hidden" />
+        <ChevronRight className="lg:hidden" />
       </Link>
     </>
   );
