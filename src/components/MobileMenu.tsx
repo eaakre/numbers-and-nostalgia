@@ -3,19 +3,10 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import localFont from "next/font/local";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 import { SOCIAL_LINKS } from "@/lib/site";
 import { ArticleSearch } from "./ArticleSearch";
-
-// A quieter slab than the logo's lettering, which is too heavy for a menu.
-const slab = localFont({
-  src: "../fonts/bitter-latin-wght-normal.woff2",
-  weight: "100 900",
-  display: "swap",
-  preload: false,
-});
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -93,7 +84,7 @@ export function MobileMenu({ isOpen, onClose, links }: MobileMenuProps) {
                     href={href}
                     onClick={onClose}
                     aria-current={current ? "page" : undefined}
-                    className={`${slab.className} flex items-center gap-4 py-4 text-xl font-medium active:opacity-70`}
+                    className="flex items-center gap-4 py-4 font-heading text-xl font-medium active:opacity-70"
                   >
                     <span
                       aria-hidden
