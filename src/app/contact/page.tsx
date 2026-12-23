@@ -1,3 +1,4 @@
+import { FACEBOOK_URL, YOUTUBE_URL } from "@/lib/site";
 import { Typography } from "@/components/ui/Typography";
 
 export default function ContactPage() {
@@ -52,11 +53,13 @@ export default function ContactPage() {
             </a>
           </li> */}
           <li>
-            <a
-              href="https://www.youtube.com/@NumbersandNostalgia"
-              className="text-blue-600 underline"
-            >
+            <a href={YOUTUBE_URL} className="text-blue-600 underline">
               YouTube
+            </a>
+          </li>
+          <li>
+            <a href={FACEBOOK_URL} className="text-blue-600 underline">
+              Facebook
             </a>
           </li>
         </ul>

@@ -22,4 +22,6 @@ export const DEFAULT_SHARE_IMAGE = {
   alt: "Numbers & Nostalgia",
 };
 
-export const SOCIAL_LINKS = ["https://www.youtube.com/@NumbersandNostalgia"];
+export const YOUTUBE_URL = "https://www.youtube.com/@NumbersandNostalgia";
+export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61588780833169";
+export const SOCIAL_LINKS = [YOUTUBE_URL, FACEBOOK_URL];
