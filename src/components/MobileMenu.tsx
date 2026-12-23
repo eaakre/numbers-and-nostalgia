@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
-import { SOCIAL_LINKS } from "@/lib/site";
+import { FACEBOOK_URL, YOUTUBE_URL } from "@/lib/site";
 import { ArticleSearch } from "./ArticleSearch";
 
 interface MobileMenuProps {
@@ -113,12 +113,20 @@ export function MobileMenu({ isOpen, onClose, links }: MobileMenuProps) {
             Contact
           </Link>
           <a
-            href={SOCIAL_LINKS[0]}
+            href={YOUTUBE_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="py-2 underline underline-offset-4"
           >
             YouTube
+          </a>
+          <a
+            href={FACEBOOK_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="py-2 underline underline-offset-4"
+          >
+            Facebook
           </a>
         </div>
       </div>
