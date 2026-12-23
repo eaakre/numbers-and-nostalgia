@@ -22,4 +22,4 @@ export const DEFAULT_SHARE_IMAGE = {
   alt: "Numbers & Nostalgia",
 };
 
-export const SOCIAL_LINKS = ["https://www.youtube.com/@NumbersNostalgia-z9l"];
+export const SOCIAL_LINKS = ["https://www.youtube.com/@NumbersandNostalgia"];

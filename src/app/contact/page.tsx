@@ -53,7 +53,7 @@ export default function ContactPage() {
           </li> */}
           <li>
             <a
-              href="https://www.youtube.com/@NumbersNostalgia-z9l"
+              href="https://www.youtube.com/@NumbersandNostalgia"
               className="text-blue-600 underline"
             >
               YouTube
