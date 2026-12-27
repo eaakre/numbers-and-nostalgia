@@ -1,8 +1,15 @@
+import type { Metadata } from "next";
 import { client } from "@/lib/sanity.client";
 import Link from "next/link";
 import Image from "next/image";
 import { Article, Category } from "@/types/article";
 import { Typography } from "@/components/ui/Typography";
+
+export const metadata: Metadata = {
+  title: "Numbers & Nostalgia | Baseball Nostalgia, Stories & Stats",
+  description:
+    "Baseball nostalgia from a lifelong Twins fan in Minnesota: the players, ballparks and summers we remember, and the numbers behind them.",
+};
 
 export default async function HomePage() {
   const articles: Article[] = await client.fetch(
@@ -38,7 +45,7 @@ export default async function HomePage() {
     <main className="max-w-6xl mx-auto p-4">
       <header>
         <Typography variant="h1" className="sr-only">
-          Numbers & Nostalgia
+          Numbers & Nostalgia: Baseball Stories and Stats
         </Typography>
       </header>
 
